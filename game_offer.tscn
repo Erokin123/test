@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dnunnv106qhbl"]
+
+[ext_resource type="Script" uid="uid://by4g7a26c3q1g" path="res://game_offer.gd" id="1_prt81"]
+
+[node name="GameOffer" type="CanvasLayer" unique_id=581319411]
+script = ExtResource("1_prt81")
+
+[node name="youdied" type="Button" parent="." unique_id=487821610]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -181.0
+offset_top = -48.0
+offset_right = 251.0
+offset_bottom = 131.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "You died
+"
+
+[node name="Timer" type="Timer" parent="." unique_id=5364109]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="youdied" to="." method="_on_youdied_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
